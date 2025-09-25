@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Face Login - Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="face-login-container" id="face-login-container">
+    <div class="card">
+        <div class="card-header text-center">
+            <h4><i class="fas fa-user-circle me-2"></i>Face Recognition Login</h4>
+        </div>
+        <div class="card-body">
+            <div class="face-capture-container" id="face-login-container">
+                <div class="camera-container">
+                    <video id="camera-feed" autoplay playsinline></video>
+                </div>
+                
+                <div id="face-status" class="face-status" style="display: none;"></div>
+                
+                <div id="face-recognition-progress" class="face-recognition-progress">
+                    <div class="spinner"></div>
+                    <p>Processing face recognition...</p>
+                </div>
+                
+                <div class="capture-controls">
+                    <button id="face-login-btn" class="capture-btn" onclick="performFaceLogin()" disabled>
+                        <i class="fas fa-camera me-2"></i>Login with Face
+                    </button>
+                </div>
+                
+                <div class="mt-3">
+                    <p class="text-center text-muted">
+                        <small>Position your face in the camera frame and click the button above</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-center">
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">
+                <i class="fas fa-keyboard me-2"></i>Use Password Login
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/face_recognition.js') }}"></script>
+{% endblock %}
